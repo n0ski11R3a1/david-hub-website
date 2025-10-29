@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Welcome | David Hub</title>
+
+  <!-- Google Font: Inter (Consistent with about.html) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (Consistent with about.html) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS (Animate on Scroll) (Consistent with about.html) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+  <!-- Your Stylesheet (using Flask's url_for) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <!-- Favicon (using Flask's url_for) -->
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+
+  <!-- Page-Specific Styles for the Homepage Hero -->
+  <style>
+    .hero-home {
+      padding: clamp(4rem, 10vw, 6rem) 1rem; /* Taller padding for hero */
+    }
+    .hero-home h1 {
+      font-size: clamp(2.25rem, 5vw, 3rem); /* Larger H1 for hero */
+      color: var(--color-text); /* Brighter than the accent color for hero */
+    }
+    .hero-home p {
+      font-size: clamp(1rem, 2.5vw, 1.15rem); /* Larger lead text */
+      color: var(--color-muted);
+      margin-top: 0.5rem;
+    }
+    .hero-home .cta-btn {
+      margin-top: 1.5rem; /* More space for the button */
+      /* Making the main CTA slightly larger on the hero */
+      padding: 0.85rem 1.75rem;
+      font-size: 1rem;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ================================
+     Navbar
+  =================================== -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="brand">David Hub</a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}" class="active" aria-current="page">Home</a></li>
+        <li><a href="{{ url_for('files') }}">Files</a></li>
+        <li><a href="{{ url_for('about') }}">About & Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================================
+     Hero Section
+  =================================== -->
+  <header class="page-header hero-home" data-aos="fade-in">
+    <div class="container">
+      <h1>Welcome to David Hub</h1>
+      <p>Your one-stop destination for curated scripts, documents, and resources.</p>
+      <a href="{{ url_for('files') }}" class="cta-btn">
+        <i class="fa-solid fa-folder-open"></i> Explore Files
+      </a>
+    </div>
+  </header>
+
+  <!-- ================================
+     Main Content (Card Layout)
+  =================================== -->
+  <main class="container about-main">
+
+    <!-- "What is David Hub?" Card -->
+    <section class="contact-card" data-aos="fade-up" aria-labelledby="intro-heading">
+      <h2 id="intro-heading">What is David Hub?</h2>
+      <p class="lead-muted" style="margin-bottom: 1rem;">
+        This hub is designed to make my work easily accessiblewhether you're looking for
+        code snippets, documentation, or helpful tools. It's a growing collection that I update
+        regularly, so check back often.
+      </p>
+      <a href="{{ url_for('files') }}" class="outline-btn small">
+        <i class="fa-solid fa-file-zipper"></i> Browse All Files
+      </a>
+    </section>
+
+    <!-- "About Me" Card -->
+    <section class="contact-card" data-aos="fade-up" data-aos-delay="200" aria-labelledby="about-heading">
+      <h2 id="about-heading">About the Author</h2>
+      <p class="lead-muted" style="margin-bottom: 1rem;">
+        I'm David Kane, the developer and curator of this hub. I'm passionate about sharing
+        knowledge in a clean, accessible way. Find out more about me or get in touch.
+      </p>
+      <a href="{{ url_for('about') }}" class="cta-btn small">
+        <i class="fa-solid fa-user"></i> Read My Bio
+      </a>
+    </section>
+
+  </main>
+
+  <!-- ================================
+     Footer (Consistent with about.html)
+  =================================== -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 David Kane &mdash; Hosted securely on <strong>PythonAnywhere</strong></p>
+      <div class="social-links">
+        <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub Profile"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://x.com/yourusername" target="_blank" aria-label="X (formerly Twitter) Profile"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================
+     Scripts (Consistent with about.html)
+  =================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 900, // Animation duration in ms
+      once: true      // Whether animation should happen only once
+    });
+  </script>
+
+</body>
+</html>

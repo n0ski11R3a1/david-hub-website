@@ -1,0 +1,45 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>404 | Page Not Found</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <!-- Navbar -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="brand">David Hub</a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('files') }}">Files</a></li>
+        <li><a href="{{ url_for('about') }}">About & Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- Funny 404 Section -->
+  <main class="container" style="text-align:center; padding:3rem 1rem;">
+    <h1 style="font-size:3rem; color:var(--color-accent);">404</h1>
+    <p style="margin:1rem 0; font-size:1.1rem;">
+      Oops! Looks like you wandered into the void...
+    </p>
+    <pre style="color:var(--color-muted); font-size:0.9rem; margin:2rem auto; max-width:400px;">
+      (╯°□°)╯︵ ┻━┻
+      ┬─┬ノ( º _ ºノ)
+    </pre>
+    <p>
+      Don’t worry, even the best explorers get lost sometimes.
+    </p>
+    <a href="{{ url_for('home') }}" class="cta-btn">Take Me Home</a>
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 David Kane &mdash; Hosted securely on <strong>PythonAnywhere</strong></p>
+    </div>
+  </footer>
+</body>
+</html>

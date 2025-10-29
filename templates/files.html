@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Files | David Hub</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css"/>
+
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="brand">David Hub</a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('files') }}" class="active" aria-current="page">Files</a></li>
+        <li><a href="{{ url_for('about') }}">About & Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <header class="page-header" data-aos="fade-down">
+    <div class="container">
+      <h1>Available Files</h1>
+      <p>Browse and download resources securely.</p>
+    </div>
+  </header>
+
+  <main class="container about-main">
+
+    <section class="contact-card" data-aos="fade-up" aria-labelledby="files-heading">
+
+      {% if files %}
+        <h2 id="files-heading">Downloadable Files</h2>
+        <p class="lead-muted" style="margin-bottom: 1.5rem;">Click any file to begin the download.</p>
+
+        <ul class="contact-list" aria-label="List of available files">
+          {% for file in files %}
+            <li data-aos="fade-up" data-aos-delay="{{ loop.index * 100 }}">
+              <i class="fa-solid fa-file-arrow-down"></i>
+              <a href="{{ url_for('serve_file', filename=file) }}" class="contact-link" download>
+                {{ file }}
+              </a>
+            </li>
+          {% endfor %}
+        </ul>
+
+      {% else %}
+        <h2 id="files-heading">No Files Available</h2>
+        <p class="lead-muted">
+          <em>No files are currently available. Please check back soon.</em>
+        </p>
+      {% endif %}
+
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 David Kane &mdash; Hosted securely on <strong>PythonAnywhere</strong></p>
+      <div class="social-links">
+        <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub Profile"><i class="fab fa-github"></i></a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" aria-label="LinkedIn Profile"><i class="fab fa-linkedin"></i></a>
+        <a href="https://x.com/yourusername" target="_blank" aria-label="X (formerly Twitter) Profile"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    // Initialize AOS (Consistent with home.html)
+    AOS.init({
+      duration: 900, // Animation duration in ms
+      once: true      // Whether animation should happen only once
+    });
+  </script>
+</body>
+</html>

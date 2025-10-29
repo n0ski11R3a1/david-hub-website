@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>David Kane's Professional Resource Hub</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+  <meta name="description" content="A curated hub of scripts, documents, and resources by David Kane. Securely hosted and regularly updated.">
+</head>
+<body>
+  <!-- ================================
+       Navigation Bar
+  =================================== -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="#" class="brand">David Hub</a>
+      <ul class="nav-links">
+        <li><a href="#">Home</a></li>
+        <li><a href="#">About</a></li>
+        <li><a href="#">Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================================
+       Header
+  =================================== -->
+  <header role="banner">
+    <div class="container">
+      <h1>David's Public Resource Hub</h1>
+      <p>A curated collection of my latest scripts, documents, and helpful files.</p>
+    </div>
+  </header>
+
+  <!-- ================================
+       Main Content
+  =================================== -->
+  <main class="container" role="main">
+    <h2>Available Files</h2>
+
+    {% if files %}
+      <p>Click any file name below to view or download the resource securely:</p>
+      <ul class="file-list" aria-label="List of available files">
+        {% for file in files %}
+          <li>
+            <a href="{{ url_for('serve_file', filename=file) }}" download>
+              {{ file }}
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p><em>No files are currently available. The repository will be updated soon!</em></p>
+    {% endif %}
+  </main>
+
+  <!-- ================================
+       Footer
+  =================================== -->
+  <footer role="contentinfo">
+    <div class="container">
+      <p>&copy; 2025 David Kane &mdash; Hosted securely on <strong>PythonAnywhere</strong></p>
+    </div>
+  </footer>
+</body>
+</html>

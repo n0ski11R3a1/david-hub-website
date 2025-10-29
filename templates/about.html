@@ -1,0 +1,145 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About & Contact | David Hub</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome (for icons) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+  <!-- AOS (Animate on Scroll) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css"/>
+
+  <!-- Your Stylesheet (using Flask's url_for) -->
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+
+  <!-- Favicon (using Flask's url_for) -->
+  <link rel="icon" href="{{ url_for('static', filename='favicon.ico') }}" type="image/x-icon">
+</head>
+<body>
+
+  <!-- ================================
+     Navbar
+  =================================== -->
+  <nav class="navbar">
+    <div class="container nav-container">
+      <a href="{{ url_for('home') }}" class="brand">David Hub</a>
+      <ul class="nav-links">
+        <li><a href="{{ url_for('home') }}">Home</a></li>
+        <li><a href="{{ url_for('files') }}">Files</a></li>
+        <li><a href="{{ url_for('about') }}" class="active" aria-current="page">About & Contact</a></li>
+      </ul>
+    </div>
+  </nav>
+
+  <!-- ================================
+     Page Header
+  =================================== -->
+  <header class="page-header" data-aos="fade-down">
+    <div class="container">
+      <h1>About David Kane</h1>
+      <p>Developer, Curator, and Architect of this knowledge hub.</p>
+    </div>
+  </header>
+
+  <!-- ================================
+     Main Content
+  =================================== -->
+  <main class="container about-main">
+
+    <!-- Profile Card (Image & Bio) -->
+    <section class="about-profile-card" data-aos="fade-up" aria-labelledby="profile-heading">
+      <div class="avatar-block">
+        <img
+          src="{{ url_for('static', filename='avatar.jpg') }}"
+          alt="Portrait of David Kane"
+          class="avatar-img"
+          onerror="this.src='https://placehold.co/160x160/242424/ff6b6b?text=David'; this.onerror=null;"
+        >
+      </div>
+
+      <div class="profile-content">
+        <h2 id="profile-heading">Who I Am</h2>
+        <p class="lead">
+          Hi, I'm <strong>David Kane</strong>, a developer and resource curator. This hub is my way of sharing
+          scripts, documents, and tools that I've created or found useful. My goal is to make
+          knowledge and resources accessible in a clean, organized way.
+        </p>
+
+        <div class="profile-actions">
+          <a href="mailto:david.kane@example.com" class="cta-btn small">
+            <i class="fa-solid fa-envelope"></i> Get In Touch
+          </a>
+          <a href="{{ url_for('files') }}" class="outline-btn small">
+            <i class="fa-solid fa-folder-open"></i> Browse Files
+          </a>
+        </div>
+      </div>
+    </section>
+
+    <!-- Contact Details Card -->
+    <section class="contact-card" data-aos="fade-up" data-aos-delay="200" aria-labelledby="contact-heading">
+      <h2 id="contact-heading">Contact Details</h2>
+      <p class="lead-muted">The best ways to reach me for professional inquiries.</p>
+
+      <ul class="contact-list">
+        <li>
+          <i class="fa-solid fa-envelope" aria-hidden="true"></i>
+          <strong>Email:</strong>
+          <a href="mailto:david.kane@example.com" class="contact-link">david.kane@example.com</a>
+        </li>
+        <li>
+          <i class="fa-brands fa-linkedin" aria-hidden="true"></i>
+          <strong>LinkedIn:</strong>
+          <a href="https://linkedin.com/in/yourusername" target="_blank" class="contact-link">/in/yourusername</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-phone" aria-hidden="true"></i>
+          <strong>Phone:</strong>
+          <a href="tel:+15551234567" class="contact-link">+1 (555) 123-4567</a>
+        </li>
+        <li>
+          <i class="fa-solid fa-location-dot" aria-hidden="true"></i>
+          <strong>Location:</strong>
+          <span class="contact-link">Tech City, USA (Remote)</span>
+        </li>
+      </ul>
+    </section>
+
+  </main>
+
+  <!-- ================================
+     Footer
+  =================================== -->
+  <footer>
+    <div class="container">
+      <p>&copy; 2025 David Kane &mdash; Hosted securely on <strong>PythonAnywhere</strong></p>
+      <div class="social-links">
+        <a href="https://github.com/yourusername" target="_blank" aria-label="GitHub Profile"><i class="fa-brands fa-github"></i></a>
+        <a href="https://linkedin.com/in/yourusername" target="_blank" aria-label="LinkedIn Profile"><i class="fa-brands fa-linkedin"></i></a>
+        <a href="https://x.com/yourusername" target="_blank" aria-label="X (formerly Twitter) Profile"><i class="fa-brands fa-x-twitter"></i></a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================================
+     Scripts
+  =================================== -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+  <script>
+    // Initialize AOS
+    AOS.init({
+      duration: 900, // Animation duration in ms
+      once: true      // Whether animation should happen only once
+    });
+  </script>
+
+</body>
+</html>
+
